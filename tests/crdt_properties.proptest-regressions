@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 4da4099e9fb0dd95c9e0f1c648ee573b0dca1abbae806290561e3e4144ae0969 # shrinks to states = [[90, 67, 82, 68, 1, 0, 0, 0, 1, 0, 0, 0, 242, 45, 192, 98, 1, 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 128], [90, 67, 82, 68, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+cc 5a1157cc64791285760f0f60e48a421c872a51f5618f27b2e6024fddf05a5e54 # shrinks to left = [90, 67, 82, 68, 1, 0, 0, 0, 1, 0, 0, 0, 242, 45, 192, 98, 1, 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 128], right = [90, 67, 82, 68, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+cc b9796fb45aeb5692933338c999686bbcad4e35ff710d2e0f882af21648f28222 # shrinks to left = [90, 67, 82, 68, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], right = [90, 67, 82, 68, 1, 0, 0, 0, 1, 0, 0, 0, 242, 45, 192, 98, 1, 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 128]
