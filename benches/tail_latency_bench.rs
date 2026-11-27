@@ -1,11 +1,8 @@
 //! Tail latency harness: per-operation timings, percentiles, and the machine they
 //! were taken on.
 //!
-//! `cargo bench` runs this file first with Criterion everywhere else; here the
-//! measurement is a plain loop because percentiles need the individual samples, and
-//! Criterion only reports an aggregate mean. The timestamp read costs a few tens of
-//! nanoseconds, which is included in every sample and is below one percent of the
-//! smallest workload.
+//! A plain loop, not Criterion: percentiles need the individual samples, and the
+//! timestamp read (tens of nanoseconds) is included in every one.
 
 mod common;
 

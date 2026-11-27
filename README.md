@@ -1,8 +1,8 @@
 # zcrdt
 
 Zero-copy CRDT merge for distributed databases. A replica state is one sorted byte
-blob, and merging two replicas is a single ordered walk over their bytes: no
-deserialization, no intermediate objects, no per-entry allocation.
+blob, and merging two replicas is a single ordered walk over their bytes, with no
+deserialization and no per-entry allocation.
 
 ## What it guarantees
 

@@ -4,8 +4,8 @@ use core::fmt;
 
 /// Why a state blob was rejected.
 ///
-/// Every variant carries the byte offset or the concrete values needed to locate the
-/// defect in a corrupted or hostile payload; no input is echoed back untruncated.
+/// Every variant carries the offset or the values needed to locate the defect, and no
+/// input is echoed back untruncated.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FormatError {
     /// The blob is shorter than the 16 byte header.

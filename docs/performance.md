@@ -1,7 +1,5 @@
 # Performance
 
-Numbers live in `docs/benchmark-results.md`. This document explains what the
-measurements are, what dominates the time, and which knobs were turned.
 
 ## Method
 

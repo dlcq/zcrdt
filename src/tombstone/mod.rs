@@ -1,10 +1,7 @@
 //! Compressed delete indexes.
 //!
-//! Three types, one job each:
-//!
-//! - [`RoaringBitmap`] — 16 bit containers, array or bitset, for scattered ids.
-//! - [`RleSet`] — inclusive runs, for clustered ids.
-//! - [`TombstoneSet`] — canonical runs in memory, whichever codec is smaller on the wire.
+//! [`RoaringBitmap`] keeps scattered ids as 16 bit containers, [`RleSet`] keeps
+//! clustered ids as runs, and [`TombstoneSet`] picks whichever encoding is smaller.
 
 mod adaptive;
 mod bitmap;

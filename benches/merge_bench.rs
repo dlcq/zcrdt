@@ -43,8 +43,8 @@ fn merge_throughput(c: &mut Criterion) {
     group.finish();
 }
 
-/// One million entries on each side, the size at which the constant factor of the
-/// per-entry comparison starts to matter more than the walk itself.
+/// One million entries on each side. Skipped in unoptimized builds, where it takes
+/// minutes.
 fn merge_at_scale(c: &mut Criterion) {
     if !common::FULL_SCALE {
         return;
@@ -82,8 +82,7 @@ impl OwnedEntry {
 }
 
 /// The conventional implementation: materialize both sides into owned maps, then
-/// resolve key by key. It stops at the resolved map, so it does not even pay for
-/// re-serializing — the comparison therefore favours the baseline.
+/// resolve key by key. It stops at the map, so the timings favour the baseline.
 fn deserialize_merge(left: &[u8], right: &[u8]) -> HashMap<Vec<u8>, OwnedEntry> {
     let mut merged: HashMap<Vec<u8>, OwnedEntry> = HashMap::new();
     for state in [left, right] {

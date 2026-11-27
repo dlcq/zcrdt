@@ -1,11 +1,8 @@
 //! Adaptive tombstone storage: canonical runs in memory, RLE or Roaring on the wire.
 //!
-//! RLE costs `8 * runs + 4` bytes and wins when ids cluster. The Roaring layout costs
-//! about two bytes per id for sparse containers and 8192 bytes per dense container,
-//! and wins when ids are scattered. The encoder prices both exactly before writing,
-//! so the smaller form is always chosen; the cost of that decision is the run walk in
-//! [`TombstoneSet::codec`], not a trial encode. See docs/performance.md for measured
-//! switch costs.
+//! RLE costs `8 * runs + 4` bytes and wins when ids cluster; the Roaring layout wins
+//! when they are scattered. Both prices are computed from the runs before writing, so
+//! choosing costs one walk and no trial encode.
 
 use super::{Cursor, RleSet, RoaringBitmap};
 use crate::error::TombstoneError;
@@ -26,10 +23,9 @@ pub enum Codec {
 
 /// A set of deleted-key handles, compressed adaptively.
 ///
-/// Handles are 32 bit ids assigned by the caller (a dictionary index or a truncated
-/// key hash). This type carries no version metadata: it is the compact delete index
-/// a replica ships alongside a checkpoint, not the CRDT tombstone entry itself —
-/// those carry Lamport timestamps and live in the state blob.
+/// Ids are 32 bit handles assigned by the caller, such as a dictionary index or a
+/// truncated key hash. This is the compact delete index shipped with a checkpoint; the
+/// CRDT tombstones with Lamport timestamps live in the state blob.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct TombstoneSet {
     runs: RleSet,
@@ -58,12 +54,12 @@ impl TombstoneSet {
         self.runs.len()
     }
 
-    /// Whether the set holds no ids.
+    /// Whether the set is empty.
     pub fn is_empty(&self) -> bool {
         self.runs.is_empty()
     }
 
-    /// Number of runs in the in-memory form.
+    /// Number of runs.
     pub fn run_count(&self) -> usize {
         self.runs.run_count()
     }
@@ -170,8 +166,8 @@ impl TombstoneSet {
 
     /// Appends the set to a fresh buffer sized exactly.
     ///
-    /// Sizes and encodes from one pricing pass, where calling [`TombstoneSet::encoded_len`]
-    /// and then [`TombstoneSet::encode`] prices the runs twice.
+    /// Prices the runs once; [`TombstoneSet::encoded_len`] followed by
+    /// [`TombstoneSet::encode`] would price them twice.
     pub fn to_bytes(&self) -> Vec<u8> {
         let codec = self.codec();
         let mut out = Vec::with_capacity(self.chosen_len(codec));
@@ -181,7 +177,7 @@ impl TombstoneSet {
 
     /// Decodes a blob produced by [`TombstoneSet::encode`].
     ///
-    /// The payload is materialized as runs, which is the canonical in-memory form.
+    /// The payload is materialized as runs.
     pub fn decode(bytes: &[u8]) -> Result<TombstoneSet, TombstoneError> {
         let mut cursor = Cursor::new(bytes);
         let codec = cursor.read_u8()?;

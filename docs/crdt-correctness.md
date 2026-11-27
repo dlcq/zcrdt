@@ -1,8 +1,5 @@
 # CRDT correctness
 
-This document states the model, the order the merge relies on, and the proof that
-the merge is a join. It also states what the engine does not guarantee, because
-most CRDT bugs are really contract bugs.
 
 ## State model
 

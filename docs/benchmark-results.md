@@ -1,8 +1,8 @@
 # Benchmark results
 
 One run of `cargo bench` on 2026-08-03, in the `bench` profile (`opt-level = 3`,
-`lto = "thin"`, `codegen-units = 1`). Every number below is a Criterion 0.8.2 median
-unless the table says otherwise; nothing here is estimated or extrapolated.
+`lto = "thin"`, `codegen-units = 1`). Numbers are Criterion 0.8.2 medians unless a
+table says otherwise.
 
 ## Machine
 

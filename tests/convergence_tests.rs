@@ -241,8 +241,8 @@ fn state_with_bad_checksum() -> Vec<u8> {
     bytes
 }
 
-/// The precondition is not decorative: pruning below a peer's watermark is what
-/// resurrects a value. This pins the failure mode so the contract stays visible.
+/// Pruning below a peer's watermark resurrects a value; this pins that failure mode
+/// so the contract stays visible.
 #[test]
 fn pruning_below_the_watermark_is_what_resurrects_a_value() {
     let mut builder = zcrdt::StateBuilder::new();

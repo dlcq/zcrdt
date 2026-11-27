@@ -14,9 +14,8 @@ use crate::parser::{Decoder, validate};
 /// A replica state, owned and in canonical wire form.
 ///
 /// Construct one with [`State::parse`] from untrusted bytes or with
-/// [`StateBuilder`]; the invariant is that `bytes` passed [`validate`], so reading
-/// it cannot fail. Cloning a state is one allocation and one copy; merging two states
-/// does not need to clone either of them.
+/// [`StateBuilder`]. The invariant is that `bytes` passed [`validate`], so reading
+/// it cannot fail.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct State {
     bytes: Vec<u8>,
@@ -67,7 +66,7 @@ impl State {
         self.header.entry_count
     }
 
-    /// Whether the state holds no entries at all.
+    /// Whether the state has no entries.
     pub fn is_empty(&self) -> bool {
         self.header.entry_count == 0
     }
@@ -77,8 +76,7 @@ impl State {
         self.bytes.len()
     }
 
-    /// Looks up one key in `O(n)` — states carry no offset table, see
-    /// docs/architecture.md for why and for what to do instead.
+    /// Looks up one key in `O(n)`; states carry no offset table.
     pub fn get(&self, key: &[u8]) -> Result<Option<Entry<'_>>, FormatError> {
         let mut decoder = Decoder::from_verified(self.header, &self.bytes);
         while let Some(entry) = decoder.next_entry()? {
@@ -121,7 +119,7 @@ impl State {
     /// Drops tombstones at or below `stable_version`.
     ///
     /// Only call this with a version every replica has applied; see
-    /// [`collect_garbage`] for the precondition and what a violation costs.
+    /// [`collect_garbage`].
     pub fn gc(&self, stable_version: u64) -> Result<State, FormatError> {
         State::from_vec(collect_garbage(&self.bytes, stable_version)?)
     }

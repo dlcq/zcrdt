@@ -70,7 +70,7 @@ impl RleSet {
         self.runs.iter().map(|run| run.cardinality()).sum()
     }
 
-    /// Whether the set holds no ids.
+    /// Whether the set is empty.
     pub fn is_empty(&self) -> bool {
         self.runs.is_empty()
     }
@@ -127,8 +127,7 @@ impl RleSet {
         self.runs.iter().flat_map(|run| run.start..=run.end)
     }
 
-    /// Builds a set from ascending, distinct ids. Not validating: the caller is
-    /// always a decoder that produced sorted output.
+    /// Builds a set from ascending, distinct ids. The order is not re-checked.
     pub(crate) fn from_sorted_ids(ids: impl Iterator<Item = u32>) -> RleSet {
         let mut runs: Vec<Run> = Vec::new();
         for id in ids {

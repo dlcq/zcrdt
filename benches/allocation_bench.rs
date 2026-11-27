@@ -1,12 +1,10 @@
 //! Allocation counts per operation, measured with a counting global allocator.
 //!
-//! This is the only file in the repository that needs `unsafe`, because a
-//! `GlobalAlloc` implementation cannot be written otherwise. Every unsafe block is a
-//! verbatim forward to `System`, and the counters are process wide, so a benchmark
-//! reads the count after the operation instead of inferring it from a duration.
+//! The only file in the repository that needs `unsafe`: `GlobalAlloc` cannot be
+//! implemented otherwise, and every block forwards verbatim to `System`.
 //!
-//! The reused-buffer merge asserts its count. If a future change allocates there,
-//! `cargo bench` fails instead of quietly getting slower.
+//! The reused-buffer merge asserts its count, so an allocation that creeps into the
+//! hot path fails the benchmark.
 
 mod common;
 

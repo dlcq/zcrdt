@@ -1,10 +1,8 @@
 //! A Roaring bitmap: sorted 16 bit containers, each an array below 4096 elements
 //! and a `65536` bit bitset above it.
 //!
-//! The container layout follows the Roaring paper. The wire format is this crate's
-//! own (see docs/memory-layout.md); it is deliberately not the official
-//! `RoaringArray` byte layout, so blobs are not interchangeable with other Roaring
-//! implementations.
+//! The container layout follows the Roaring paper, but the wire format is this
+//! crate's own, so blobs are not interchangeable with other Roaring implementations.
 
 use super::Cursor;
 use crate::error::TombstoneError;
@@ -187,7 +185,7 @@ impl RoaringBitmap {
         self.containers.iter().map(Container::cardinality).sum()
     }
 
-    /// Whether the set holds no ids.
+    /// Whether the set is empty.
     pub fn is_empty(&self) -> bool {
         self.containers.is_empty()
     }
@@ -400,11 +398,7 @@ impl RoaringBitmap {
     }
 }
 
-/// Appends 16 bit values as little endian bytes, one batch per 64 bytes.
-///
-/// Pushing element by element costs a capacity check and a `memcpy` per value, which
-/// is what the payload writers used to do; a batch makes the vector see one of each
-/// per 64 bytes instead.
+/// Appends 16 bit values as little endian bytes, 64 bytes at a time.
 fn extend_u16(out: &mut Vec<u8>, values: &[u16]) {
     let mut batch = [0u8; 64];
     for chunk in values.chunks(32) {
@@ -417,7 +411,7 @@ fn extend_u16(out: &mut Vec<u8>, values: &[u16]) {
     }
 }
 
-/// Appends 64 bit words as little endian bytes, one batch per 64 bytes.
+/// Appends 64 bit words as little endian bytes, 64 bytes at a time.
 fn extend_u64(out: &mut Vec<u8>, words: &[u64]) {
     let mut batch = [0u8; 64];
     for chunk in words.chunks(8) {

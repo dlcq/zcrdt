@@ -99,8 +99,7 @@ pub(crate) fn header_from_bytes(bytes: &[u8]) -> Header {
     }
 }
 
-/// Encoded size of one entry. Saturates only for inputs that are themselves
-/// rejected, so callers can size a buffer without a second bounds check.
+/// Encoded size of one entry.
 pub fn entry_encoded_len(key_len: usize, value_len: usize) -> usize {
     ENTRY_FIXED_LEN + key_len + value_len
 }
@@ -127,7 +126,8 @@ pub(crate) fn write_entry(
 /// Reflected Castagnoli polynomial.
 const POLY: u32 = 0x82F6_3B78;
 
-/// Number of table slices: one 16 byte block per iteration, one table per byte.
+/// 16 tables of 256 entries is 16 KiB, small enough to stay in L1, and gives one
+/// lookup per input byte.
 const SLICES: usize = 16;
 
 const fn build_tables() -> [[u32; 256]; SLICES] {
@@ -167,10 +167,8 @@ pub fn crc32c(data: &[u8]) -> u32 {
     crc32c_append(0, data)
 }
 
-/// Continues a CRC-32C over `data`, where `prev` is a previously finalized value
-/// (0 for the empty prefix). Slicing-by-16 is the fastest software formulation that
-/// needs no `unsafe` or hardware intrinsic; see docs/performance.md for the measured
-/// difference against slicing-by-8 on this machine.
+/// Continues a CRC-32C over `data`; `prev` is a previously finalized value, 0 for
+/// an empty prefix.
 pub fn crc32c_append(prev: u32, data: &[u8]) -> u32 {
     let t = &TABLES;
     let mut crc = !prev;
